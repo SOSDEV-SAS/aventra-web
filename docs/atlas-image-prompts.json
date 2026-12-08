@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-07",
+  "tool": "Built-in Image Gen",
+  "status": "Generated and visually reviewed for this site update; not a permanent brand-reference approval",
+  "assets": [
+    {
+      "file": "public/illustrations/atlas-compartido-v1.webp",
+      "smallFile": "public/illustrations/atlas-compartido-v1-768.webp",
+      "dimensions": [1536, 1024],
+      "references": ["work/redesign-2026-12-07/before-rodadas.png: brand context only", "work/redesign-2026-12-07/premotio-hero.png: editorial composition inspiration only"],
+      "prompt": "Use case: illustration-story. Final conceptual editorial illustration for Aventra, Colombian everyday motorcycle life, care and community. Image 1 supplies brand context ONLY, do NOT reproduce its synthetic photorealistic people. Image 2 supplies confident editorial composition inspiration ONLY, not content or logos. Create an original sophisticated hand-printed landscape artwork, 1536 x 1024, like a collectible travel atlas cover made by a printmaker. A wide winding ivory road through bold asymmetric dark forest-green Andean mountain silhouettes, sage fields, hand-cut paper shapes and fine imperfect etched topographic contour lines. Two very small simple silhouettes of helmeted riders traveling in the same direction, plausible two-wheel motorcycle silhouettes only, no mechanical closeups. Road connects distant valleys like a long ribbon. One small muted terracotta sun, natural cream uncoated paper visible, subtle authentic lithographic grain and offset ink registration, refined negative space, intentional composition and flat graphic shapes with physical paper tactility. NOT digital 3D, NOT photorealistic, no glossy surfaces, no gradients, no lens flare, no generic AI fantasy landscape. Palette ivory #F7F6F1, deep green #153F35, sage #91B3A4, graphite #202A27, one small warm clay accent. Compose artwork reaching the edges as a whole landscape, large important elements in central 75% for responsive framing. No text, no letters, no logo, no UI, no watermark."
+    },
+    {
+      "file": "public/illustrations/memoria-del-camino-v1.webp",
+      "smallFile": "public/illustrations/memoria-del-camino-v1-768.webp",
+      "dimensions": [1536, 1024],
+      "references": ["work/redesign-2026-12-07/before-hero.png: brand context only"],
+      "prompt": "Use case: illustration-story. Final editorial conceptual artwork for Aventra motorcycle companion brand, NOT UI. Landscape 1536x1024. Reference is brand context only, do not reproduce its layout. Art direction: a sophisticated two-colour lithograph combined with hand-cut archival paper collage, a quiet travel journal illustration, tactile uncoated ivory paper #F7F6F1 and forest green #153F35, sage #91B3A4, graphite, very small muted terracotta accent. Main concept 'the road stays with you': a recognizable full-face motorcycle helmet in profile drawn in precise expressive engraved dark-green ink, beside a closed well-used pocket notebook and pair of riding gloves. The helmet visor poetically contains an Andean mountain road landscape drawn as a flat print, as if memories are reflected in the visor. Natural credible helmet silhouette and glove proportions, no human hands. An ivory winding road crosses the composition, connecting objects into a visual metaphor of care, memory and everyday journeys. Intentional asymmetry, generous negative space, flat graphic shapes, fine imperfect ink crosshatching, authentic lithographic grain and slightly offset ink registration. Entire still life safely within center 80% so it can fit mobile without crops. No glossy 3D, no photorealistic CGI, no gradients, no plastic render, no generic fantasy landscape, no words or text or letters or logos or watermark."
+    }
+  ]
+}
