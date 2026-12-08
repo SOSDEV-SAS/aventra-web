@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./editorial.css";
 import "./motorcycle-story.css";
+import "./atlas-motion.css";
 
 export const metadata: Metadata = {
   title: "Aventra · Cada kilómetro cuenta una historia",

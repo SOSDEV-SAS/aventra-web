@@ -12,7 +12,7 @@ try{
  let ready=false;
  for(let attempt=0;attempt<60;attempt++){
   if(server.exitCode!==null)throw new Error(`Render server exited: ${errors}`);
-  try{const response=await fetch(origin+'/api/ride');if(response.ok){ready=true;break}}catch{}
+  try{const response=await fetch(origin+'/');if(response.ok){ready=true;break}}catch{}
   await delay(500);
  }
  if(!ready)throw new Error('Render server did not become ready. '+errors);

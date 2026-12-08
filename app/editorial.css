@@ -3,7 +3,7 @@
  --body-size:17px;
  --body-leading:1.75;
 }
-.section-space,.download-section{padding:76px max(6%,calc((100vw - 1320px)/2))}
+.section-space,.download-section{padding:72px max(6%,calc((100vw - 1320px)/2))}
 .section-top{margin-bottom:38px}
 .split-intro,.philosophy-opening{grid-template-columns:1.15fr 1fr;gap:7%;align-items:center;margin-bottom:36px}
 .intro-paragraph,.section-lead,.philosophy-opening .section-lead{font-size:var(--body-size);line-height:var(--body-leading);max-width:490px}
@@ -11,7 +11,7 @@
 .section-lead{margin-top:24px}
 .editorial-heading{font-size:clamp(42px,4.7vw,72px);line-height:1.08;letter-spacing:-.055em}
 .section-aside{font-size:11px;line-height:1.6;letter-spacing:.09em;max-width:300px}
-.chapter-label{font-size:13px;letter-spacing:.12em}
+.chapter-label{font-size:12px;letter-spacing:.06em}
 .chapter-label>span{font-size:12px}
 .inline-link,.button-secondary,.nav-cta{font-size:14px;min-height:44px}
 .desktop-nav a{font-size:13px}
@@ -38,11 +38,11 @@
 .wide-illustration figcaption{font-size:12px;padding:50px 24px 22px;letter-spacing:.07em}
 .wide-illustration figcaption>span:last-child{font-size:13px}
 .ride-steps{gap:24px;margin-top:28px}
-.ride-steps article{padding:26px;border:1px solid var(--line);background:var(--mist);border-radius:10px}
+.ride-steps article{padding:24px;border:1px solid var(--line);background:transparent;border-radius:8px}
 .step-icon{margin-bottom:17px;background:var(--paper)}
 .ride-steps h3{font-size:26px;line-height:1.2;margin-block:12px}
 .ride-steps p,.privacy-note p{font-size:16px;line-height:1.75}
-.ride-steps small{font-size:11px;letter-spacing:.08em}
+.ride-steps small{font-size:11px;letter-spacing:.025em}
 .privacy-note{margin-top:24px;padding-top:20px}
 .privacy-note p{max-width:1000px}
 .privacy-note>svg,.care-features article>svg{flex-shrink:0}
@@ -65,8 +65,9 @@
 .care-features p{font-size:16px;line-height:1.75;max-width:490px}
 .care-statement{font-size:clamp(40px,5vw,76px);margin-top:42px;padding-top:32px}
 .care-statement>span{font-size:11px;max-width:250px;line-height:1.7}
-.knowledge-grid{gap:18px;border:0}
-.knowledge-card,.knowledge-card:not(:first-child){padding:26px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.knowledge-grid{gap:0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.knowledge-card,.knowledge-card:not(:first-child){padding:26px 24px;background:transparent;border:0;border-radius:0}
+.knowledge-card:not(:first-child){border-left:1px solid var(--line)}
 .knowledge-card>svg{margin-bottom:20px}
 .knowledge-card h3{font-size:clamp(25px,2.3vw,34px);max-width:340px;margin-block:16px;line-height:1.15}
 .knowledge-card p{font-size:16px;line-height:1.75;margin-bottom:18px}
@@ -167,8 +168,9 @@
  .care-features p{font-size:15px;max-width:none}
  .care-statement{font-size:clamp(37px,10vw,54px);margin-top:32px;padding-top:28px;line-height:1.12}
  .care-statement>span{font-size:11px;line-height:1.7;margin-top:18px}
- .knowledge-grid{display:grid;grid-template-columns:1fr;gap:14px}
- .knowledge-card,.knowledge-card:not(:first-child){display:flex;padding:24px}
+ .knowledge-grid{display:grid;grid-template-columns:1fr;gap:0}
+ .knowledge-card,.knowledge-card:not(:first-child){display:flex;padding:22px 0;border-bottom:1px solid var(--line)}
+ .knowledge-card:not(:first-child){border-left:0}
  .knowledge-card>svg{width:28px;height:28px;margin-bottom:18px}
  .knowledge-card h3{font-size:28px;max-width:none;margin-block:14px}
  .knowledge-card p{font-size:16px;line-height:1.75}
@@ -259,11 +261,6 @@
  .hero-copy h1{font-size:clamp(40px,11.8vw,70px);line-height:1.04}
  .hero-bottom-copy{margin-top:18px}
  .hero-bottom-copy>p{max-width:290px;font-size:14px;line-height:1.6}
- .hero-copy{text-align:center}
- .hero-copy>.eyebrow{justify-content:center}
- .hero-copy h1,.hero-copy .scene-heading{margin-inline:auto}
- .hero-bottom-copy{justify-content:center}
- .hero-bottom-copy>p{margin-inline:auto}
  .hero-shade{background:linear-gradient(180deg,#0009, #0005 36%,transparent 65%,#0009)}
  .journey-handoff{padding-bottom:28px}
 }

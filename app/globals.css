@@ -1,5 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750;800&display=swap');
 
-@import '../components/experience/editor.css';
+
 
 
 :root{
@@ -63,7 +64,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   --green:#236b59;
   --deep:#153f35;
   --sage:#91b3a4;
-  --mist:#e8f1ed;
+  --mist:#edf0e8;
   --muted:#63736b;
   --line:#233f302b;
   background:var(--paper);
@@ -75,7 +76,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   --ink:#ecf1e9;
   --green:#b0cfb9;
   --deep:#d5e6d8;
-  --mist:#1e352c;
+  --mist:#1b3029;
   --muted:#abbdb0;
   --line:#d7e5d327
 }
@@ -181,20 +182,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   border:1px solid currentColor;
   border-radius:3px;
   white-space:nowrap
-}
-.desktop-edit{
-  position:fixed;
-  right:19px;
-  top:34px;
-  opacity:.6;
-  display:grid;
-  place-items:center;
-  width:22px;
-  height:22px;
-  padding:0
-}
-.desktop-edit:hover{
-  opacity:1
 }
 .menu-toggle{
   display:none
@@ -1304,9 +1291,6 @@ to{
 .wordmark span{
   font-size:22px
 }
-.desktop-edit{
-  right:8px
-}
 .hero-copy{
   left:6%;
   right:15%;
@@ -1362,9 +1346,6 @@ to{
 .menu-toggle{
   display:grid;
   margin-left:1px
-}
-.desktop-edit{
-  display:none
 }
 .mobile-nav{
   position:fixed;
@@ -2104,8 +2085,8 @@ to{
 
 /* The same video stage carries the opening of Rodadas into the editorial page. */
 .immersive-intro{
-  --scene-distance:calc(var(--scene-count)*28svh);
-  --handoff-distance:100svh;
+  --scene-distance:calc(var(--scene-count)*18svh);
+  --handoff-distance:72svh;
   --handoff-progress:0;
   --handoff-wash:0;
   --handoff-fade:0;
@@ -2134,7 +2115,7 @@ to{
 .rodadas-section{padding-top:0}
 .rodadas-section .wide-illustration{margin-top:0}
 @media(max-width:767px){
- .immersive-intro{--scene-distance:calc(var(--scene-count)*100svh);--handoff-distance:65svh}
+ .immersive-intro{--scene-distance:calc(var(--scene-count)*14svh);--handoff-distance:52svh}
  .hero-stage{min-height:0}
  .journey-handoff{padding:95px 25px 40px}
  .journey-handoff .section-top{margin-bottom:35px}
@@ -2163,7 +2144,3 @@ to{
  .handoff-wash{display:none}
  .journey-handoff{position:relative;inset:auto;min-height:0;padding:90px 7% 65px;opacity:1;transform:none;background:var(--paper);color:var(--deep)!important;text-shadow:none!important;pointer-events:auto}
 }
-
-.hero-scene-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1}
-
-.legal-links{display:flex;flex-wrap:wrap;gap:18px;grid-column:1/-1}.legal-links a{font-size:13px!important}.legal-page{max-width:850px;margin:auto;padding:44px 24px 80px;color:var(--ink,#202a27)}.legal-page>.eyebrow{margin:45px 0 20px}.legal-page h1{font-size:clamp(36px,6vw,64px);line-height:1.1;margin-bottom:32px}.legal-page h2{font-size:24px;margin:32px 0 12px}.legal-page p{font-size:16px;line-height:1.85;margin:16px 0}.legal-page a:not(.wordmark){text-decoration:underline;text-underline-offset:4px}.legal-page nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:40px}.legal-page code{overflow-wrap:anywhere}

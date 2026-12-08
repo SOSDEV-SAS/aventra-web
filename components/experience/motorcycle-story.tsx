@@ -8,7 +8,7 @@ import {moduleGroups,type EditorialContent} from '@/lib/aventra-content';
 
 const frames=Array.from({length:8},(_,index)=>index+1);
 
-export function MotorcycleStory({content,blocked}:{content:EditorialContent;blocked:boolean}){
+export function MotorcycleStory({content}:{content:EditorialContent}){
  const root=useRef<HTMLElement>(null),stage=useRef<HTMLDivElement>(null);
  const [active,setActive]=useState(0),[enhanced,setEnhanced]=useState(false);
  const chapters=useMemo(()=>[
@@ -19,14 +19,14 @@ export function MotorcycleStory({content,blocked}:{content:EditorialContent;bloc
  ],[content.motoTitle,content.motoIntro]);
 
  useEffect(()=>{
-  const motion=matchMedia('(prefers-reduced-motion:reduce), (max-height:499px), (min-width:768px) and (max-height:699px)');
+  const motion=matchMedia('(prefers-reduced-motion:reduce), (max-height:540px), (min-width:768px) and (max-height:620px)');
   const update=()=>setEnhanced(!motion.matches);update();
   motion.addEventListener('change',update);
   return()=>motion.removeEventListener('change',update);
  },[]);
 
  useEffect(()=>{
-  if(!enhanced||blocked)return;
+  if(!enhanced)return;
   gsap.registerPlugin(ScrollTrigger);
   const element=root.current,scene=stage.current;
   if(!element||!scene)return;
@@ -38,7 +38,7 @@ export function MotorcycleStory({content,blocked}:{content:EditorialContent;bloc
    const timeline=gsap.timeline({
     defaults:{ease:'none'},
     scrollTrigger:{id:'moto-cinema',trigger:element,start:'top top',
-     end:()=>`+=${element.offsetHeight-scene.offsetHeight}`,scrub:0.45,invalidateOnRefresh:true},
+     end:()=>`+=${element.offsetHeight-scene.offsetHeight}`,scrub:0.28,invalidateOnRefresh:true},
     onUpdate(){setActive(Math.min(chapters.length-1,Math.floor(this.progress()*chapters.length)));},
    });
    images.forEach((image,index)=>{
@@ -52,16 +52,10 @@ export function MotorcycleStory({content,blocked}:{content:EditorialContent;bloc
    // Keep the final road shot visible before leaving the section.
    timeline.to({hold:0},{hold:1,duration:.15},7.85);
   },element);
-  // Earlier chapters can change document height after hydration or font loading.
-  // Refresh only on layout changes, never on each scroll frame.
-  let refreshFrame=0;
-  const observer=new ResizeObserver(()=>{
-   cancelAnimationFrame(refreshFrame);
-   refreshFrame=requestAnimationFrame(()=>ScrollTrigger.refresh());
-  });
-  observer.observe(document.body);
-  return()=>{observer.disconnect();cancelAnimationFrame(refreshFrame);context.revert();};
- },[enhanced,blocked,chapters.length]);
+  // All media has an intrinsic size. ScrollTrigger handles viewport changes;
+  // refreshing the document during anchor navigation cancels native smooth scroll.
+  return()=>context.revert();
+ },[enhanced,chapters.length]);
 
  const select=useCallback((index:number)=>{
   const target=Math.max(0,Math.min(chapters.length-1,index));
@@ -76,7 +70,7 @@ export function MotorcycleStory({content,blocked}:{content:EditorialContent;bloc
    <div className="moto-story-backdrop" role="img" aria-label="Secuencia cinematográfica de una moto dual-sport al atardecer: retrato, faro, odómetro, motor, transmisión y carretera.">
     {frames.map(frame=><picture className="moto-cinema-frame" key={frame}>
      <source media="(max-width:767px)" srcSet={`/illustrations/moto-cinema-v2/frame-${frame}-mobile.webp`}/>
-     <img src={`/illustrations/moto-cinema-v2/frame-${frame}-4k.webp`} srcSet={`/illustrations/moto-cinema-v2/frame-${frame}-1920.webp 1920w, /illustrations/moto-cinema-v2/frame-${frame}-4k.webp 3840w`} sizes="72vw" width="3840" height="2160" alt="" loading="lazy" decoding="async"/>
+     <img src={`/illustrations/moto-cinema-v2/frame-${frame}-4k.webp`} srcSet={`/illustrations/moto-cinema-v2/frame-${frame}-1920.webp 1920w, /illustrations/moto-cinema-v2/frame-${frame}-4k.webp 3840w`} sizes="(max-width:767px) 100vw, 72vw" width="3840" height="2160" alt="" loading="lazy" decoding="async"/>
     </picture>)}
    </div>
    <div className="moto-story-shade" aria-hidden="true"/>
