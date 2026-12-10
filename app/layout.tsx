@@ -15,8 +15,8 @@ export const metadata: Metadata = {
     locale: "es_CO",
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/aventra-logo.png",
+    shortcut: "/aventra-logo.png",
   },
 };
 

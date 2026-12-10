@@ -131,7 +131,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   letter-spacing:-1.2px
 }
 .on-film .wordmark img,.theme-night .wordmark img{
-  filter:brightness(0) invert(1)
+  filter:none
 }
 .desktop-nav{
   display:flex;
