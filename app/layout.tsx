@@ -3,6 +3,7 @@ import "./globals.css";
 import "./editorial.css";
 import "./motorcycle-story.css";
 import "./atlas-motion.css";
+import "./continuous-journey.css";
 
 export const metadata: Metadata = {
   title: "Aventra · Cada kilómetro cuenta una historia",

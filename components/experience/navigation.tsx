@@ -2,14 +2,14 @@
 import {useEffect,useState} from 'react';
 import {ArrowUpRight,Menu,Moon,Sun,X} from 'lucide-react';
 
-export const chapters=[['inicio','El camino'],['rodadas','Rodadas'],['moto','Tu moto'],['tranquilidad','Tranquilidad'],['comunidad','Comunidad'],['esencia','Esencia']] as const;
+export const chapters=[['inicio','El comienzo'],['moto','Tu moto'],['tranquilidad','Prepararse'],['rodadas','El camino'],['comunidad','Encuentro'],['esencia','La historia']] as const;
 export function ExperienceNavigation({night,onNight}:{night:boolean;onNight:()=>void}){
   const [open,setOpen]=useState(false),[overHero,setOverHero]=useState(true),[active,setActive]=useState('inicio');
   useEffect(()=>{
     let frame=0;
     const update=()=>{
       cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
-        const hero=document.getElementById('inicio');const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;const onFilm=reduced?(document.getElementById('rodadas')?.getBoundingClientRect().top??0)>100:hero?.dataset.handoffTone!=='paper';const moto=document.getElementById('moto');const motoRect=moto?.getBoundingClientRect();const onMoto=!!moto?.classList.contains('motorcycle-story')&&!!motoRect&&motoRect.top<90&&motoRect.bottom>90;setOverHero((!!hero&&hero.getBoundingClientRect().bottom>100&&onFilm)||onMoto);
+        const journey=document.querySelector('.continuous-journey')?.getBoundingClientRect();setOverHero(!!journey&&journey.top<90&&journey.bottom>90);
         let id='inicio';
         for(const [chapter] of chapters){const element=document.getElementById(chapter);if(element&&element.getBoundingClientRect().top<window.innerHeight*.35)id=chapter;}
         if((document.getElementById('descarga')?.getBoundingClientRect().top??Infinity)<window.innerHeight*.35)id='descarga';

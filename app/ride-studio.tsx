@@ -3,21 +3,17 @@ import {useState} from 'react';
 import {ArrowUpRight} from 'lucide-react';
 import {defaultConfig} from '@/lib/ride';
 import {ExperienceNavigation} from '@/components/experience/navigation';
-import {ImmersiveHero} from '@/components/experience/hero';
-import {EditorialChapters} from '@/components/experience/chapters';
+import {ContinuousJourney} from '@/components/experience/continuous-journey';
 import {DownloadSection} from '@/components/experience/download';
-import {useEditorialMotion} from '@/components/experience/use-editorial-motion';
 
 export default function RideStudio(){
  const [night,setNight]=useState(false);
  const config=defaultConfig;
- useEditorialMotion();
- return <div className={`aventra-experience ${night?'theme-night':''}`}>
-  <a className="skip-link" href="#rodadas">Saltar al contenido de Aventra</a>
+ return <div className={`aventra-experience continuous-experience ${night?'theme-night':''}`}>
+  <a className="skip-link" href="#moto">Saltar al contenido de Aventra</a>
   <ExperienceNavigation night={night} onNight={()=>setNight(value=>!value)}/>
   <main>
-   <ImmersiveHero config={config} night={night}/>
-   <EditorialChapters content={config.content}/>
+   <ContinuousJourney/>
    <DownloadSection title={config.content.downloadTitle} intro={config.content.downloadIntro}/>
   </main>
   <footer className="site-footer">
