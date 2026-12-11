@@ -52,7 +52,10 @@ export function ContinuousJourney(){
    const ctx=gsap.context(()=>{
     images.forEach((image,index)=>{
      if(index===0)return;
-     gsap.fromTo(image,{opacity:0,scale:1.08},{opacity:1,scale:1,ease:'none',scrollTrigger:{trigger:panels[index],start:'top bottom',end:'top 35%',scrub:true,invalidateOnRefresh:true}});
+     // The small viewport height can be shorter than innerHeight on mobile browsers.
+     // Keep the opening image opaque until the visitor has actually scrolled.
+     const start=()=>Math.max(panels[index].getBoundingClientRect().top+window.scrollY-window.innerHeight*.75,element.getBoundingClientRect().top+window.scrollY+window.innerHeight*.15);
+     gsap.fromTo(image,{opacity:0,scale:1.08},{opacity:1,scale:1,ease:'none',scrollTrigger:{trigger:panels[index],start,end:'top 35%',scrub:true,invalidateOnRefresh:true}});
     });
     panels.forEach(panel=>{
      const copy=panel.querySelector('.journey-copy');
