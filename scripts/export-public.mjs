@@ -3,6 +3,7 @@ import {spawn} from 'node:child_process';
 import {cp,mkdir,writeFile,rm,readdir,stat} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createVideoHandler} from '../config/pages-video-worker.mjs';
 import {setTimeout as delay} from 'node:timers/promises';
 const port=Number(process.env.AVENTRA_EXPORT_PORT || 5192);
 const origin=`http://127.0.0.1:${port}`;
@@ -44,17 +45,22 @@ try{
  await rm('out/.assetsignore',{force:true});
  await rm('out/vinext-client-entry-manifest.json',{force:true});
  let files=0;
+ const videoSizes={};
  async function validate(directory){
   for(const entry of await readdir(directory,{withFileTypes:true})){
    const path=`${directory}/${entry.name}`;
    if(entry.isDirectory())await validate(path);
    else{
     files++;
-    if((await stat(path)).size>25*1024*1024)throw new Error(`Pages asset exceeds 25 MiB: ${path}`);
+    const size=(await stat(path)).size;
+    if(size>25*1024*1024)throw new Error(`Pages asset exceeds 25 MiB: ${path}`);
+    if(path.endsWith('.mp4'))videoSizes[path.replace(/^out/,'')]=size;
    }
   }
  }
  await validate('out');
+ await writeFile('out/_worker.js',`export default (${createVideoHandler.toString()})(${JSON.stringify(videoSizes)});\n`);
+ await writeFile('out/_routes.json',JSON.stringify({version:1,include:['/videos/*'],exclude:[]}));
  if(files>20000)throw new Error('Pages export exceeds 20,000 files');
  console.log(`Pages limits verified: ${files} files, each at most 25 MiB.`);
  console.log('Read-only public site exported to out/.');

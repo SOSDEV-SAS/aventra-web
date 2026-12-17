@@ -16,7 +16,9 @@ npm run export:public
 
 Cloudflare Pages publica la exportación estática desde el repositorio `SOSDEV-SAS/aventra-web`, rama `main`, con el comando `npm run build:pages`, directorio `out` y Node.js 24. El proyecto se llama `aventra-web` y sirve `https://aventra.sosdev.com.co/`. Cada push a `main` genera un despliegue de producción.
 
-La exportación incluye las cuatro páginas públicas, avisos de licencia, `/healthz`, una página 404 y las cabeceras de `config/pages-headers`. Comprueba los límites de Pages de 25 MiB por archivo y 20.000 archivos. No requiere Functions, R2 ni secretos en producción. El Worker de Vinext solo se usa localmente durante la compilación para renderizar el HTML.
+La exportación incluye las cuatro páginas públicas, avisos de licencia, `/healthz`, una página 404 y las cabeceras de `config/pages-headers`. Comprueba los límites de Pages de 25 MiB por archivo y 20.000 archivos. No requiere R2 ni secretos en producción. El Worker de Vinext solo se usa localmente durante la compilación para renderizar el HTML.
+
+Una Pages Function limitada a `/videos/*` conserva las solicitudes HTTP Range (`206`) que la entrega estática de Pages no admite, para permitir reproducción y búsqueda de video en Safari. `config/pages-video-worker.mjs` transmite los fragmentos sin cargar el archivo completo en memoria; los tamaños se generan desde los videos de cada compilación. Solo estas rutas consumen la cuota de Functions; las páginas, imágenes, CSS y JavaScript se sirven como archivos estáticos.
 
 El Dockerfile conserva la alternativa de servir la misma exportación con Nginx. No hay editor, personalización de experiencias, sesiones ni subidas de archivos. Las antiguas rutas `/api/ride` y `/api/media` se retiraron.
 
