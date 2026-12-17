@@ -1,6 +1,8 @@
 // Render the read-only public site from the built Worker, never a development server.
 import {spawn} from 'node:child_process';
-import {cp,mkdir,writeFile} from 'node:fs/promises';
+import {cp,mkdir,writeFile,rm,readdir,stat} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 const port=Number(process.env.AVENTRA_EXPORT_PORT || 5192);
 const origin=`http://127.0.0.1:${port}`;
@@ -16,7 +18,11 @@ try{
   await delay(500);
  }
  if(!ready)throw new Error('Render server did not become ready. '+errors);
- await mkdir('out',{recursive:true});
+ // Only clear the generated directory inside this checkout, never an arbitrary path.
+ const output=resolve('out');
+ if(output!==fileURLToPath(new URL('../out',import.meta.url)))throw new Error('Run the export from the project root');
+ await rm(output,{recursive:true,force:true});
+ await mkdir(output,{recursive:true});
  await cp('dist/client','out',{recursive:true});
  await cp('LICENSE','out/LICENSE.txt');
  await cp('THIRD_PARTY_NOTICES.md','out/THIRD_PARTY_NOTICES.txt');
@@ -29,5 +35,27 @@ try{
   await mkdir(directory,{recursive:true});
   await writeFile(`${directory}/index.html`,html);
  }
+ // A top-level 404 prevents Pages from treating this multi-page site as an SPA.
+ await writeFile('out/404.html','<!doctype html><html lang="es"><meta charset="utf-8"><title>Página no encontrada · Aventra</title><h1>Página no encontrada</h1><a href="/">Volver a Aventra</a></html>');
+ await writeFile('out/healthz','ok');
+ await cp('config/pages-headers','out/_headers');
+ // Build-only metadata is not part of the public website.
+ await rm('out/.vite',{recursive:true,force:true});
+ await rm('out/.assetsignore',{force:true});
+ await rm('out/vinext-client-entry-manifest.json',{force:true});
+ let files=0;
+ async function validate(directory){
+  for(const entry of await readdir(directory,{withFileTypes:true})){
+   const path=`${directory}/${entry.name}`;
+   if(entry.isDirectory())await validate(path);
+   else{
+    files++;
+    if((await stat(path)).size>25*1024*1024)throw new Error(`Pages asset exceeds 25 MiB: ${path}`);
+   }
+  }
+ }
+ await validate('out');
+ if(files>20000)throw new Error('Pages export exceeds 20,000 files');
+ console.log(`Pages limits verified: ${files} files, each at most 25 MiB.`);
  console.log('Read-only public site exported to out/.');
 }finally{server.kill();}

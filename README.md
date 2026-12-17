@@ -14,7 +14,11 @@ npm run build
 npm run export:public
 ```
 
-El Dockerfile sirve la exportaci?n est?tica con Nginx. No hay editor, personalizaci?n de experiencias, sesiones ni subidas de archivos. Las antiguas rutas `/api/ride` y `/api/media` se retiraron.
+Cloudflare Pages publica la exportación estática desde el repositorio `SOSDEV-SAS/aventra-web`, rama `main`, con el comando `npm run build:pages`, directorio `out` y Node.js 24. El proyecto se llama `aventra-web` y sirve `https://aventra.sosdev.com.co/`. Cada push a `main` genera un despliegue de producción.
+
+La exportación incluye las cuatro páginas públicas, avisos de licencia, `/healthz`, una página 404 y las cabeceras de `config/pages-headers`. Comprueba los límites de Pages de 25 MiB por archivo y 20.000 archivos. No requiere Functions, R2 ni secretos en producción. El Worker de Vinext solo se usa localmente durante la compilación para renderizar el HTML.
+
+El Dockerfile conserva la alternativa de servir la misma exportación con Nginx. No hay editor, personalización de experiencias, sesiones ni subidas de archivos. Las antiguas rutas `/api/ride` y `/api/media` se retiraron.
 
 La descarga Android sigue desactivada en `config/downloads.json`. Habilitarla requiere una APK firmada y un manifiesto v?lido seg?n `lib/release.ts`.
 
